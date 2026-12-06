@@ -1,0 +1,3 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+:root{font-family:'Manrope',sans-serif;color:#151a2c;background:#121425;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}*{box-sizing:border-box}html,#root{min-width:320px;min-height:100%;}body{margin:0;min-width:320px;min-height:100dvh;overflow-x:hidden}button{font:inherit}
