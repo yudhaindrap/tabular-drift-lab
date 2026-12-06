@@ -1,0 +1,9 @@
+timestamp,temperature_c,humidity_percent,device_status,battery_percent
+2026-02-01T08:00:00Z,29.1,66,online,92
+2026-02-01T08:05:00Z,30.0,68,online,91
+2026-02-01T08:10:00Z,75.0,95,online,90
+2026-02-01T08:15:00Z,,97,offline,89
+2026-02-01T08:20:00Z,31.5,,offline,88
+2026-02-01T08:25:00Z,,96,offline,87
+2026-02-01T08:30:00Z,32.0,98,offline,86
+2026-02-01T08:35:00Z,31.8,99,offline,85

@@ -1,0 +1,9 @@
+timestamp,temperature_c,humidity_percent,device_status
+2026-01-01T08:00:00Z,28.5,65,online
+2026-01-01T08:05:00Z,29.0,66,online
+2026-01-01T08:10:00Z,30.2,67,online
+2026-01-01T08:15:00Z,29.8,68,online
+2026-01-01T08:20:00Z,30.1,67,online
+2026-01-01T08:25:00Z,28.9,66,online
+2026-01-01T08:30:00Z,29.4,65,online
+2026-01-01T08:35:00Z,30.0,66,online
