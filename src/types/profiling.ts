@@ -7,7 +7,14 @@ export interface NumericStatistics {
   median: number
   q1: number
   q3: number
+  iqr: number
   standardDeviation: number
+}
+
+export interface CategoryFrequency {
+  value: string
+  count: number
+  percentage: number
 }
 
 export interface ColumnProfile {
@@ -18,10 +25,12 @@ export interface ColumnProfile {
   missingRate: number
   uniqueCount: number
   duplicateCount: number
+  distribution?: CategoryFrequency[]
   statistics?: NumericStatistics
 }
 
 export interface DatasetProfile {
+  datasetName?: string
   rowCount: number
   columnCount: number
   duplicateRows: number
