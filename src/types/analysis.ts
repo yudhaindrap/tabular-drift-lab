@@ -28,6 +28,9 @@ export interface SchemaComparisonResult {
 export interface AnalysisResult {
   baseline: import('./dataset').ParsedDataset
   current: import('./dataset').ParsedDataset
+  baselineProfile: import('./profiling').DatasetProfile
+  currentProfile: import('./profiling').DatasetProfile
+  schemaComparison: SchemaComparisonResult
   findings: Finding[]
   schemaChanges: SchemaChange[]
 }
