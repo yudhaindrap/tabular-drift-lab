@@ -16,6 +16,15 @@ export interface SchemaChange {
   currentType?: string
 }
 
+export interface SchemaComparisonResult {
+  changes: SchemaChange[]
+  addedColumns: string[]
+  removedColumns: string[]
+  typeChanges: SchemaChange[]
+  orderChanges: SchemaChange[]
+  totalChanges: number
+}
+
 export interface AnalysisResult {
   baseline: import('./dataset').ParsedDataset
   current: import('./dataset').ParsedDataset
