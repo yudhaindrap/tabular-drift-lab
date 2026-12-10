@@ -1,0 +1,15 @@
+import { FileBarChart } from 'lucide-react'
+import { getReportPayload, serializeReportHtml, serializeReportJson } from './reportSelectors'
+import type { ParsedDataset } from '../../types/dataset'
+import type { useAnalysis } from '../../hooks/useAnalysis'
+
+export function ReportsView({ analysis, datasets }: { analysis: ReturnType<typeof useAnalysis>; datasets: { baseline: ParsedDataset | null; current: ParsedDataset | null } }) {
+  if (analysis.status === 'analyzing') return <div className="empty-view"><h2>Preparing report…</h2><p>Please wait while the analysis is running.</p></div>
+  if (analysis.status === 'error') return <div className="empty-view error-text"><h2>Report unavailable</h2><p>{analysis.error}</p></div>
+  if (analysis.status !== 'success') return <div className="empty-view"><FileBarChart size={40} /><h2>Reports</h2><p>{datasets.baseline && datasets.current ? 'Analyze both datasets from Overview to generate a report.' : 'Upload and analyze two CSV files from Overview to generate a report.'}</p></div>
+  const report = getReportPayload(analysis.result)
+  return <section className="reports-results"><section className="result-card"><p className="eyebrow">ANALYSIS REPORT</p><h2>{report.baseline.fileName} → {report.current.fileName}</h2><p>Generated {new Date(report.generatedAt).toLocaleString()}</p><div className="summary-grid"><ReportCard label="BASELINE" value={`${report.baseline.rows} rows`} detail={`${report.baseline.columns} columns`} /><ReportCard label="CURRENT" value={`${report.current.rows} rows`} detail={`${report.current.columns} columns`} /><ReportCard label="FINDINGS" value={String(report.findings.length)} detail={`${report.schema.totalChanges} schema changes`} /></div></section><section className="result-card"><p className="eyebrow">EXPORT</p><p>Download the current analysis result. Reports are generated locally in your browser.</p><div className="report-actions"><button className="primary-button" onClick={() => download('tabular-drift-report.json', serializeReportJson(analysis.result), 'application/json')}>Download JSON</button><button className="secondary-button" onClick={() => download('tabular-drift-report.html', serializeReportHtml(analysis.result), 'text/html')}>Download HTML</button></div></section><section className="result-card"><p className="eyebrow">FINDINGS PREVIEW</p>{report.findings.length ? report.findings.map((finding) => <p className={`finding-row ${finding.severity}`} key={finding.id}><b>{finding.severity}</b> {finding.title}<br /><span>{finding.description}</span></p>) : <p className="muted">No findings detected.</p>}</section></section>
+}
+function download(fileName: string, content: string, type: string) { const url = URL.createObjectURL(new Blob([content], { type })); const link = document.createElement('a'); link.href = url; link.download = fileName; link.click(); URL.revokeObjectURL(url) }
+function ReportCard({ label, value, detail }: { label: string; value: string; detail: string }) { return <article className="result-card"><p className="eyebrow">{label}</p><strong className="summary-value">{value}</strong><p>{detail}</p></article> }
+
