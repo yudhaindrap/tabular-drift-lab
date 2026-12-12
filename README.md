@@ -1,82 +1,110 @@
 # Tabular Drift Lab
 
-> Detect dataset changes before they become problems.
+> Open-source dataset quality and drift analyzer.
 
-Tabular Drift Lab is a privacy-first, open-source web application for comparing tabular datasets, detecting data-quality regressions, and understanding statistical changes. Files are processed locally in the browser.
+Tabular Drift Lab compares two CSV dataset versions, surfaces schema and quality changes, highlights distribution drift, and produces shareable reports. It is privacy-first: files are parsed and analyzed locally in the browser and are never uploaded to a backend.
 
-## Status
+## Current status
 
-Foundation milestone in progress. The dashboard shell and example datasets are ready; CSV parsing and analysis are next.
+The core analysis and Reports & Export milestone are implemented. The repository is currently preparing for the first public release (`v0.1.0`). Manual browser verification and future performance work remain release-planning tasks.
 
-## Features planned for v0.1.0
+## Features
 
 - Upload baseline and current CSV files
 - Dataset preview and profiling
-- Schema comparison
+- Schema comparison for added, removed, type-changed, and reordered columns
 - Missing-value and duplicate detection
-- Configurable quality regression thresholds
-- Basic drift indicators and IQR outlier candidates
-- Evidence-based findings with severity
-- JSON and escaped HTML reports
+- Quality regression findings with critical, warning, and informational severity
+- Numeric statistics and categorical distribution profiling
+- Drift and outlier indicators
+- JSON report export
+- Escaped HTML report export
+- Print-friendly A4 report with browser Print / Save as PDF support
+- Synthetic example datasets for local demos
 
-## Development
+## Requirements
+
+- Node.js 18 or newer
+- npm
+- A modern browser with JavaScript enabled
+
+## Installation and development
 
 ```bash
 npm install
 npm run dev
 ```
 
-Production build:
+Open the local URL printed by Vite, then upload two CSV files from the Overview page.
+
+### Demo datasets
+
+Synthetic datasets are included in [`public/examples`](./public/examples):
+
+- [`environmental-baseline.csv`](./public/examples/environmental-baseline.csv)
+- [`environmental-current.csv`](./public/examples/environmental-current.csv)
+
+The current dataset intentionally includes an added column, missing values, and quality changes so the analysis produces useful findings.
+
+## Production build and preview
 
 ```bash
 npm run build
+npm run preview
 ```
 
-## Privacy
+Use the preview server to verify the production bundle locally before deployment.
 
-No backend or account is required. Dataset contents remain in the user's browser during analysis.
+## Testing and quality checks
+
+```bash
+npm test
+npm run lint
+npm run build
+git diff --check
+```
+
+The test suite covers analysis behavior, report payload generation, JSON serialization, HTML escaping, and print stylesheet contracts. Browser-only behavior such as the native print dialog, Save as PDF, popup permissions, and responsive layout should also be checked manually.
+
+## Using Reports
+
+After analyzing both datasets, open **Reports** to review the comparison summary and findings. The page provides:
+
+- **Download JSON** — structured report payload containing metadata, profiles, schema comparison, and findings.
+- **Download HTML** — standalone escaped HTML report.
+- **Print / PDF** — opens the same HTML report in a new tab and invokes the browser print dialog. Select A4 portrait or **Save as PDF** in the browser.
+
+If the print tab does not open, allow pop-ups for the local application and try again.
+
+## Privacy and security
+
+No backend, account, or network upload is required. Dataset contents remain in the user's browser during parsing and analysis. User-controlled values inserted into HTML reports are escaped before rendering; report data is not placed into executable JavaScript contexts.
 
 ## Project structure
 
-- `src/features` — user-facing feature modules
-- `src/engine` — parsing and analysis algorithms
+- `src/components` — reusable UI components
+- `src/features` — user-facing feature modules and selectors
+- `src/engine` — parsing, profiling, comparison, and analysis algorithms
+- `src/hooks` — application state and analysis orchestration
 - `src/types` — shared domain types
-- `src/workers` — background processing
+- `src/utils` — browser utilities such as report printing
 - `public/examples` — synthetic demonstration datasets
+- `tests` — unit and integration tests
+
+## Roadmap
+
+- Manual browser verification across development and production preview
+- Bundle-size investigation, code splitting, and lazy loading
+- Performance evaluation with larger CSV files
+- Web Worker evaluation if analysis blocks the UI
+- Final documentation and public `v0.1.0` release
 
 ## License
 
 MIT
 
-# React + TypeScript + Vite
+See [`LICENSE`](./LICENSE) if present, or the repository license metadata for the applicable terms.
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+## Contributing
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Bug reports, usability feedback, documentation improvements, and pull requests are welcome. Please include reproduction steps and run the test, lint, and build checks before submitting changes.
