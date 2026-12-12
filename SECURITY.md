@@ -1,6 +1,6 @@
 ﻿# Security
 
-Tabular Drift Lab is client-side: CSV files are parsed and analyzed in the browser, with no application backend or upload endpoint. This does not guarantee confidentiality against the deployed host, browser extensions, or network tooling; use synthetic or approved data when testing.
+Tabular Drift Lab is client-side: CSV files are parsed and analyzed in the browser, with no application backend or upload endpoint. This does not guarantee confidentiality against the deployed host, browser extensions, or network tooling; use synthetic or approved data when testing. Exported JSON and HTML reports may contain filenames and analytical values, so users are responsible for reviewing and protecting files before sharing them.
 
 Version `v0.1.0` runs analysis on the main browser thread and does not use a Web Worker. Very large files may affect browser responsiveness or memory.
 
