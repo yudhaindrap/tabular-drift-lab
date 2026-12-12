@@ -16,7 +16,8 @@ The core analysis and Reports & Export milestone are implemented. The repository
 - Missing-value and duplicate detection
 - Quality regression findings with critical, warning, and informational severity
 - Numeric statistics and categorical distribution profiling
-- Drift and outlier indicators
+- Descriptive distribution comparison and drift indicators (not formal statistical tests)
+- Numeric statistics including Q1, Q3, and IQR; outlier candidates are not extracted or displayed in the current version
 - JSON report export
 - Escaped HTML report export
 - Print-friendly A4 report with browser Print / Save as PDF support
