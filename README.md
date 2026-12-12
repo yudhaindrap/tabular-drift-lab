@@ -91,13 +91,18 @@ No backend, account, or network upload is required. Dataset contents remain in t
 - `public/examples` — synthetic demonstration datasets
 - `tests` — unit and integration tests
 
+## Documentation
+
+- [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) — application boundaries and data flow
+- [`docs/ALGORITHMS.md`](./docs/ALGORITHMS.md) — profiling, comparison, and drift methodology
+- [`docs/ROADMAP.md`](./docs/ROADMAP.md) — release status and future work
+- [`CONTRIBUTING.md`](./CONTRIBUTING.md) — development and pull request workflow
+- [`SECURITY.md`](./SECURITY.md) — data handling and vulnerability reporting
+- [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md) — community expectations
+
 ## Roadmap
 
-- Manual browser verification across development and production preview
-- Bundle-size investigation, code splitting, and lazy loading
-- Performance evaluation with larger CSV files
-- Web Worker evaluation if analysis blocks the UI
-- Final documentation and public `v0.1.0` release
+Milestones 1–4 and performance, Web Worker evaluation, application testing, and documentation for 5.1–5.4 are complete. Public deployment (5.5) and the GitHub `v0.1.0` release (5.6) remain pending. See [`docs/ROADMAP.md`](./docs/ROADMAP.md) for details.
 
 ## License
 
